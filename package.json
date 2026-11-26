@@ -1,0 +1,15 @@
+{
+  "name": "hotel-room-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A minimal hotel room booking management app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^4.21.2"
+  }
+}

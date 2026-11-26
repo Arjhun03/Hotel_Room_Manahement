@@ -1,0 +1,61 @@
+<main class="page">
+  <header class="header">
+    <a class="brand" href="#">staywell<span>HOTEL MANAGEMENT</span></a>
+    <span class="open"><i></i> Front desk open</span>
+  </header>
+  <section class="intro">
+    <div>
+      <p class="eyebrow">YOUR FRONT DESK, AT A GLANCE</p>
+      <h1>Make every stay<br>feel like <em>coming home.</em></h1>
+      <p class="sub">A simple place to keep every booking in order.</p>
+    </div>
+    <div class="art" aria-hidden="true"><div class="sun"></div><div class="hills"></div><div class="window"></div></div>
+  </section>
+  <section class="stats" aria-label="Booking summary">
+    <article><span>Arriving today</span><strong>{{ arrivals }}</strong><small>guests checking in</small></article>
+    <article><span>Departing today</span><strong>{{ departures }}</strong><small>guests checking out</small></article>
+    <article><span>Rooms occupied</span><strong>{{ occupied }}<small> / 20</small></strong><small>currently occupied</small></article>
+  </section>
+  <section class="columns">
+    <section class="panel">
+      <div class="panel-title">
+        <div><p class="eyebrow">KEEP THINGS IN ORDER</p><h2>Recent bookings</h2></div>
+        <span class="pill">{{ bookings.length }} {{ bookings.length === 1 ? 'booking' : 'bookings' }}</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>GUEST</th><th>ROOM</th><th>DATES</th><th>STATUS</th><th></th></tr></thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td class="guest">{{ booking.guest }}</td>
+              <td class="room">Room {{ booking.room | number:'2.0' }}</td>
+              <td>{{ formatDate(booking.checkIn) }} – {{ formatDate(booking.checkOut) }}</td>
+              <td><span class="badge" [class.cancelled]="booking.status === 'Cancelled'">{{ booking.status }}</span></td>
+              <td><button *ngIf="booking.status === 'Booked'" class="cancel" type="button" (click)="cancelBooking(booking.id)">Cancel</button></td>
+            </tr>
+            <tr *ngIf="bookings.length === 0"><td class="empty" colspan="5">No bookings yet. Add your first guest to get started.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><div><p class="eyebrow">A NEW ARRIVAL</p><h2>Book a room</h2></div><span class="plus">+</span></div>
+      <form (ngSubmit)="createBooking()">
+        <label for="guest">Guest name</label>
+        <input id="guest" name="guest" [(ngModel)]="guest" placeholder="e.g. Alex Morgan" maxlength="80" required>
+        <div class="form-row">
+          <div><label for="room">Room</label><select id="room" name="room" [(ngModel)]="room"><option *ngFor="let number of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]" [ngValue]="number">Room {{ number | number:'2.0' }}</option></select></div>
+          <p class="hint">20 rooms<br>available</p>
+        </div>
+        <div class="form-row dates">
+          <div><label for="checkIn">Check-in</label><input id="checkIn" name="checkIn" type="date" [(ngModel)]="checkIn" [min]="today" required></div>
+          <div><label for="checkOut">Check-out</label><input id="checkOut" name="checkOut" type="date" [(ngModel)]="checkOut" [min]="checkIn" required></div>
+        </div>
+        <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+        <button id="submit" type="submit" [disabled]="saving">Confirm booking <span>→</span></button>
+        <p class="note">Room dates are checked for availability.</p>
+      </form>
+    </section>
+  </section>
+  <footer>STAYWELL HOTEL <span>•</span> A LITTLE CARE GOES A LONG WAY</footer>
+</main>

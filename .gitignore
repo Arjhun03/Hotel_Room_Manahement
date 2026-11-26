@@ -1,4 +1,10 @@
-node_modules/
-data/hotel.db
-data/hotel.db-shm
-data/hotel.db-wal
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.angular/
+HotelBooking.Api/hotel.db
+HotelBooking.Api/hotel.db-shm
+HotelBooking.Api/hotel.db-wal
+*.user
+.DS_Store

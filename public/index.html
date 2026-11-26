@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staywell | Hotel bookings</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header"><a class="brand" href="#">staywell<span>HOTEL MANAGEMENT</span></a><span class="open"><i></i> Front desk open</span></header>
+    <section class="intro"><div><p class="eyebrow">YOUR FRONT DESK, AT A GLANCE</p><h1>Make every stay<br>feel like <em>coming home.</em></h1><p class="sub">A simple place to keep every booking in order.</p></div><div class="art" aria-hidden="true"><div class="sun"></div><div class="hills"></div><div class="window"></div></div></section>
+    <section class="stats"><article><span>Arriving today</span><strong id="arrivals">0</strong><small>guests checking in</small></article><article><span>Departing today</span><strong id="departures">0</strong><small>guests checking out</small></article><article><span>Rooms occupied</span><strong><b id="occupied">0</b><small> / 20</small></strong><small>currently occupied</small></article></section>
+    <section class="columns">
+      <section class="panel"><div class="panel-title"><div><p class="eyebrow">KEEP THINGS IN ORDER</p><h2>Recent bookings</h2></div><span id="booking-count" class="pill">0 bookings</span></div><div class="table-scroll"><table><thead><tr><th>GUEST</th><th>ROOM</th><th>DATES</th><th>STATUS</th><th></th></tr></thead><tbody id="booking-list"><tr><td class="empty" colspan="5">Loading…</td></tr></tbody></table></div></section>
+      <section class="panel"><div class="panel-title"><div><p class="eyebrow">A NEW ARRIVAL</p><h2>Book a room</h2></div><span class="plus">+</span></div><form id="booking-form"><label for="guest">Guest name</label><input id="guest" name="guest" placeholder="e.g. Alex Morgan" maxlength="80" required><div class="form-row"><div><label for="room">Room</label><select id="room" name="room"></select></div><p class="hint">20 rooms<br>available</p></div><div class="form-row dates"><div><label for="checkIn">Check-in</label><input type="date" id="checkIn" name="checkIn" required></div><div><label for="checkOut">Check-out</label><input type="date" id="checkOut" name="checkOut" required></div></div><p id="form-error" class="error" role="alert"></p><button id="submit" type="submit">Confirm booking <span>→</span></button><p class="note">Room dates are checked for availability.</p></form></section>
+    </section>
+    <footer>STAYWELL HOTEL <span>•</span> A LITTLE CARE GOES A LONG WAY</footer>
+  </main>
+</body>
+</html>
